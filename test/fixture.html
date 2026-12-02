@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>chat-enter-control fixture</title>
+</head>
+<body>
+  <!-- Emulates a typical chat site: Enter sends, Shift+Enter inserts a newline. -->
+  <textarea id="textarea"></textarea>
+  <div id="editor" contenteditable="true"></div>
+  <script>
+    window.received = [];
+    window.actions = [];
+
+    for (const el of document.querySelectorAll("#textarea, #editor")) {
+      el.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter") return;
+        window.received.push({
+          id: el.id,
+          trusted: e.isTrusted,
+          shiftKey: e.shiftKey,
+          ctrlKey: e.ctrlKey,
+          metaKey: e.metaKey,
+          keyCode: e.keyCode,
+        });
+        if (e.isComposing || e.keyCode === 229 || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (!e.shiftKey) {
+          e.preventDefault();
+          window.actions.push({ id: el.id, action: "send" });
+        } else if (el.isContentEditable) {
+          // Rich-text editors implement Shift+Enter themselves.
+          e.preventDefault();
+          window.actions.push({ id: el.id, action: "newline" });
+        }
+        // textarea + Shift+Enter: the browser inserts the newline natively.
+      });
+    }
+  </script>
+</body>
+</html>

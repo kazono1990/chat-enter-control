@@ -1,0 +1,13 @@
+{
+  "name": "chat-enter-control",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome extension that makes Enter insert a newline and Shift+Enter send in web chats.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
